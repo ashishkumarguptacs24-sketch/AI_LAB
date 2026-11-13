@@ -1,0 +1,40 @@
+======================================
+           BMSCE - AI LAB
+======================================
+Name : ASHISH KUMAR GUPTA
+USN  : 1WA24CS063
+Experiment: Forward Chaining
+======================================
+
+Enter the problem statement
+(Type END to finish):
+
+As per the law, it is a crime for an American to sell weapons to hostile nations. Country A, an enemy of America, has some missiles, and all the missiles were sold to it by Robert, who is an American citizen.   
+END
+
+========== GENERATED FOL ==========
+
+Facts:
+('American', 'Robert')
+('Missile', 'T1')
+('Enemy', 'A', 'America')
+('Owns', 'A', 'T1')
+
+Rules:
+Missile(x) -> Weapon(x)
+Enemy(x, America) -> Hostile(x)
+Missile(x) AND Owns(A, x) -> Sells(Robert, x, A)
+American(p) AND Weapon(q) AND Sells(p,q,r) AND Hostile(r) -> Criminal(p)
+
+========== EXECUTION ==========
+Derived: ('Weapon', 'T1')
+Derived: ('Hostile', 'A')
+Derived: ('Sells', 'Robert', 'T1', 'A')
+Derived: ('Criminal', 'Robert')
+
+========== FINAL RESULT ==========
+
+Enter goal (e.g. Criminal(Robert)): Criminal(Robert)
+
+Goal is proved from the given statement.
+======================================
